@@ -1,59 +1,165 @@
 @import '../../vars.css';
 
 .container{
-     display: flex;
-     flex-direction: column;
-     border-radius: 10px;
-     background: linear-gradient(180deg,#576cbc 0%,#132a53);
-     box-shadow: 0 16px 14px 0 #04152d;
-     padding: 18px 24px;
-     max-width: 345px;
-     margin-top: 3%;
-
+     display: grid;
+     grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+     width: 100%;
+     min-height: 520px;
+     border-radius: 18px;
+     background: rgba(15,23,42,0.58);
+     box-shadow: 0 24px 60px rgba(2,8,23,0.28);
+     overflow: hidden;
+     border: 1px solid var(--color-border);
+     transition: transform 220ms ease, border-color 220ms ease;
+}
+.container:hover {
+     transform: translateY(-6px);
+     border-color: rgba(108,124,255,0.42);
+}
+.imageWrap {
+     position: relative;
+     min-height: 520px;
+     overflow: hidden;
+     background: #0b1628;
 }
 .image{
-         margin-bottom: 26px;
-
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     transition: transform 500ms ease;
+}
+.container:hover .image {
+     transform: scale(1.025);
+}
+.imageWrap::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     pointer-events: none;
+     background: linear-gradient(90deg, transparent 55%, rgba(7,17,31,0.22));
+}
+.index {
+     position: absolute;
+     z-index: 1;
+     top: 1.25rem;
+     right: 1.25rem;
+     display: grid;
+     width: 46px;
+     height: 46px;
+     place-items: center;
+     border: 1px solid rgba(255,255,255,0.16);
+     border-radius: 50%;
+     background: rgba(7,17,31,0.78);
+     backdrop-filter: blur(8px);
+     font-size: 0.72rem;
+     font-weight: 800;
+}
+.status {
+     position: absolute;
+     z-index: 1;
+     top: 1.25rem;
+     left: 1.25rem;
+     border: 1px solid rgba(74,222,128,0.35);
+     border-radius: 999px;
+     padding: 0.48rem 0.72rem;
+     color: #bbf7d0;
+     background: rgba(20,83,45,0.82);
+     backdrop-filter: blur(8px);
+     font-size: 0.72rem;
+     font-weight: 800;
+     text-transform: uppercase;
+     letter-spacing: 0.08em;
+}
+.body {
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     padding: clamp(2rem, 4vw, 4.25rem);
+}
+.category {
+     margin-bottom: 0.8rem;
+     color: var(--color-accent);
+     font-size: 0.78rem;
+     font-weight: 800;
+     letter-spacing: 0.12em;
+     text-transform: uppercase;
 }
 .title{
-     font-size: 25px;
-     font-weight: 700;
-
+     max-width: 620px;
+     font-size: clamp(1.75rem, 3vw, 2.65rem);
+     line-height: 1.08;
+     letter-spacing: -0.035em;
 }
 .description{
-     margin-top: 6px;
-     font-size: 17px;
-     font-weight: 400;
+     max-width: 640px;
+     margin-top: 1.15rem;
+     color: var(--color-muted);
+     line-height: 1.75;
 }
 .skills{
-     width: 100%;
-     margin-top: 14px;
      display: flex;
-     flex-direction: row;
      flex-wrap: wrap;
-     gap: 6px;
+     gap: 0.5rem;
+     margin-top: 1.5rem;
      list-style: none;
 }
 .skill{
-     font-size: 25px;
-     font-weight: 400;
-     border-radius: 100px;
-     background: var(--color-dark);
-     padding: 2px 22px;
+     border: 1px solid var(--color-border);
+     border-radius: 999px;
+     padding: 0.48rem 0.72rem;
+     color: #dbe4f1;
+     background: rgba(255,255,255,0.025);
+     font-size: 0.75rem;
 }
 .links{
-     width: 100%;
-     margin-top: 26px;
      display: flex;
-     justify-content: space-around;
-
+     align-items: center;
+     gap: 0.8rem;
+     margin-top: 1.75rem;
+     padding-top: 1.25rem;
+     border-top: 1px solid var(--color-border);
 }
-.link{
+.primaryLink, .sourceLink {
      text-decoration: none;
-     color: var(--color-text);
-     font-size: 25px;
-     font-weight: 600;
-     border-radius: 100px;
-     background: var(--color-primary);
-     padding: 1px 22px;
+     font-size: 0.88rem;
+     font-weight: 700;
+}
+.primaryLink {
+     border-radius: 8px;
+     padding: 0.72rem 1rem;
+     color: #fff;
+     background: var(--color-primary-strong);
+}
+.sourceLink {
+     color: var(--color-muted);
+}
+.sourceLink span {
+     color: var(--color-accent);
+}
+
+@media (max-width: 960px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .imageWrap {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    min-height: 0;
+  }
+  .imageWrap {
+    min-height: 260px;
+  }
+  .body {
+    padding: 1.75rem;
+  }
+  .title {
+    font-size: 1.75rem;
+  }
+  .description {
+    line-height: 1.65;
+  }
 }

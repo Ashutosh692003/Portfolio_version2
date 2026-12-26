@@ -1,24 +1,48 @@
 @import '../../vars.css';
 
-.container{
-          margin-top: 76px;  
+.container {
+          max-width: 1280px; 
+          margin: 0 auto; 
+          padding: 7rem 8%;
           color: var(--color-text);  
-          margin-left: 10%;      
-          margin-right: 10%;
+}
 
+.heading { 
+          max-width: 760px; 
 }
-.title{
-     font-size: 35px;
-     font-weight: 700;
-     letter-spacing: 1.75px;
-     text-transform: uppercase;
+
+.kicker { 
+          color: var(--color-accent); 
+          font-size: 0.78rem; 
+          font-weight: 700; 
+          letter-spacing: 0.14em; 
+          text-transform: uppercase; 
 }
-.projects{
-     margin-top: 37px;
-     display: flex;
-     flex-direction: row;
-     flex-wrap: wrap;
-     justify-content: center;
-     gap: 15px;
-     width: 100%;
+
+.title {
+          margin-top: 0.75rem; 
+          font-size: clamp(2.2rem, 5vw, 4.25rem); 
+          line-height: 1.05; 
+          letter-spacing: -0.045em; 
+}
+
+.projects { 
+          display: grid;
+          grid-template-columns: 1fr;
+          width: 100%;
+          margin-top: 3.5rem;
+}
+
+.projects article:first-child { 
+          grid-column: auto;
+}
+
+@media (max-width: 760px) {
+  .container { 
+          padding: 5rem 5%; 
+  }
+  .projects { 
+          grid-template-columns: 1fr;
+          margin-top: 2.25rem;
+  }
 }

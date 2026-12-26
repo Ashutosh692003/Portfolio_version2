@@ -1,8 +1,9 @@
- @import "./vars.css";
+@import './vars.css';
 
 .App {
-           background-color: var(--color-bg);
-           width: 100%;
-           height: 100%;
-           overflow: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(79, 70, 229, 0.15), transparent 22rem),
+    radial-gradient(circle at 10% 28%, rgba(34, 211, 238, 0.08), transparent 24rem),
+    var(--color-bg);
 }

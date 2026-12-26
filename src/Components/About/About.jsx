@@ -1,30 +1,44 @@
-import { getImageUrl } from '../../utils';
 import styles from './About.module.css'
 
-const About = () =>{
-          return <section className={styles.container} id='about'>
+const About = () => {
+  return (
+    <section className={styles.container} id="about">
+      <div className={styles.heading}>
+        <p className={styles.kicker}>About me</p>
+        <h2>Building practical products from interface to infrastructure.</h2>
+      </div>
 
-          <h2 className={styles.title}>About</h2>
-          <div className={styles.content}>
-              <img src={getImageUrl("about/about.png")} alt="sitting with laptop" className={styles.aboutImage}/>
+      <div className={styles.content}>
+        <p className={styles.summary}>
+          I’m a full-stack Java developer with 2+ years of experience creating web applications across the complete development lifecycle. I enjoy turning complex requirements into simple, reliable experiences and writing backend systems that are maintainable and easy to scale.
+        </p>
 
-               <ul className={styles.aboutItems}>
-                   <li className={styles.aboutItem}><img src={getImageUrl("about/cursorIcon.png")} alt="cursor icon"  />
-                         <div className={styles.aboutItemTest}>
-                            <h3>Frontend Developer</h3>
-                            <p> I am a frontend developer who makes responsive and optimized websites.</p>
-                         </div>
-                         </li>
-
-                         <li className={styles.aboutItem}><img src={getImageUrl("about/serverIcon.png")} alt="server" />
-                         <div  className={styles.aboutItemTest}>
-                            <h3>Backend Developer</h3>
-                            <p> I have Experience to develop fast and optimized backend systems.</p>
-                         </div>
-                         </li>
-               </ul>
-          </div>
-
-          </section>
+        <div className={styles.cards}>
+          <article className={styles.card}>
+            <span className={styles.number}>01</span>
+            <div>
+              <h3>Frontend Development</h3>
+              <p>Responsive, accessible interfaces with React, JavaScript, HTML, CSS, and component-based architecture.</p>
+            </div>
+          </article>
+          <article className={styles.card}>
+            <span className={styles.number}>02</span>
+            <div>
+              <h3>Backend Development</h3>
+              <p>RESTful services with Java and Spring Boot, database integration, validation, and secure application design.</p>
+            </div>
+          </article>
+          <article className={styles.card}>
+            <span className={styles.number}>03</span>
+            <div>
+              <h3>Full-Stack Delivery</h3>
+              <p>From feature planning and implementation to testing, debugging, deployment, and continuous improvement.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
 }
-export default About;
+
+export default About

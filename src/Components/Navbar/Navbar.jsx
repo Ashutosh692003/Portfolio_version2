@@ -1,27 +1,31 @@
 import styles from './Navbar.module.css'
-import { useState } from 'react';
-import { getImageUrl } from '../../utils';
-const Navbar = () =>{
-     const[menuOpen,setMenuOpen] = useState(false)
-         return (
-           <nav className={styles.navbar}>
-                        <a href="/" className={styles.title}>Portfolio</a>
-                        <div className={styles.menu}>
-                              <img src={ menuOpen ? getImageUrl("nav/closeIcon.png"):getImageUrl("nav/menuIcon.png")} alt="menu-button"  className={styles.menuBtn} onClick={()=>setMenuOpen(!menuOpen)}/>
-                               <ul className={`${styles.menuItems} ${menuOpen && styles.menuOpen}`} onClick={()=> setMenuOpen(false)} >
-                                   <li><a href="#about">About</a></li>
-                                   <li><a href="#skill">Skills</a></li>
-                                   <li>
-                                    <a href="#project">Projects</a>
-                                   </li>
-                                   <li>
-                                     <a href="#contact">Contact</a>
-                                   </li>
-                               </ul>
-                        </div>
+import { useState } from 'react'
 
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false)
 
-           </nav>)
-};
+  const closeMenu = () => setMenuOpen(false)
 
-export default Navbar;
+  return (
+    <nav className={styles.navbar} aria-label="Primary navigation">
+      <a href="#home" className={styles.brand} onClick={closeMenu}>Ashutosh<span>.</span></a>
+      <button
+        className={styles.menuBtn}
+        type="button"
+        aria-expanded={menuOpen}
+        aria-label="Toggle navigation menu"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span></span><span></span>
+      </button>
+      <ul className={`${styles.menuItems} ${menuOpen ? styles.menuOpen : ''}`}>
+        <li><a href="#about" onClick={closeMenu}>About</a></li>
+        <li><a href="#skill" onClick={closeMenu}>Skills</a></li>
+        <li><a href="#project" onClick={closeMenu}>Projects</a></li>
+        <li><a href="#contact" className={styles.navCta} onClick={closeMenu}>Contact</a></li>
+      </ul>
+    </nav>
+  )
+}
+
+export default Navbar

@@ -1,67 +1,209 @@
 @import '../../vars.css';
 
-.container{
-     color: var(--color-text);
-     margin-top: 120px;
-     background-color: var(--color-secondary);
-     display: flex;
-     flex-direction: row;
-     justify-content: space-evenly;
-     width: 100vw;
-     padding: 58px 10%;
-     gap: 10px;
-}
-.text h2{
-     font-size: 80px;
-     font-weight: 700;
-     letter-spacing: 4px;
-
-}
-.text p{
-     font-size: 40px;
-     font-weight: 2px;
-     letter-spacing: 2px;
-}
-.links{
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      list-style: none;
-      gap: 26px;
-}
-.link{
-     display: flex;
-     align-items: center;
-     gap: 25px;
-}
-.link a{
-     color: var(--color-text);
-     text-decoration: none;
-     font-size: 30px;
-     font-weight: 400;
-     letter-spacing: 1.5px;
+.container {
+    max-width: 1280px;
+    margin: 3rem auto 0;
+    padding: 5.5rem 8% 2rem;
+    border-top: 1px solid var(--color-border);
 }
 
-@media screen and (max-width:830px) {
-        
-     .container{
-         flex-direction: column;
-         gap: 23px;
-     }
-     .text{
-         display: flex;
-         flex-direction: column;
-         align-items: center;
-     }
-     .links{
-         align-items:flex-start;
-         
-       
-     }
-     .text p{
-         font-size: 20px;
-     }
-     .link a{
-         font-size: 16px;
-     }
+.inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: end;
+}
+
+.kicker {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.intro h2 {
+    max-width: 650px;
+    margin-top: 0.75rem;
+    font-size: clamp(2.35rem, 5vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.description {
+    max-width: 520px;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+.contactPanel {
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.68);
+    box-shadow: 0 20px 50px rgba(2, 8, 23, 0.22);
+    overflow: hidden;
+}
+
+.panelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 58px;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.panelHeader p {
+    color: var(--color-muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.panelHeader span {
+    color: #bbf7d0;
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.emailLink,
+.linkedinLink {
+    display: grid;
+    align-items: center;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background 180ms ease;
+}
+
+.emailLink {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "label arrow"
+        "email arrow";
+    min-height: 124px;
+    padding: 1.25rem;
+}
+
+.linkedinLink {
+    grid-template-columns: 1fr auto;
+    min-height: 64px;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.emailLink:hover,
+.linkedinLink:hover {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.emailLabel {
+    grid-area: label;
+    color: var(--color-accent);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.emailAddress {
+    grid-area: email;
+    font-size: clamp(0.92rem, 1.5vw, 1.12rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.linkedinLabel {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.linkedinLink:hover .linkedinLabel {
+    color: var(--color-text);
+}
+
+.arrow {
+    grid-area: arrow;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    transition: 180ms ease;
+}
+
+.emailLink:hover .arrow,
+.linkedinLink:hover .arrow {
+    color: #07111f;
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    transform: translate(2px, -2px);
+}
+
+.bottomBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    color: #718096;
+    font-size: 0.78rem;
+}
+
+.bottomBar a {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.bottomBar a:hover {
+    color: var(--color-text);
+}
+
+@media (max-width: 960px) {
+    .inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .contactPanel {
+        max-width: 680px;
+    }
+}
+
+@media (max-width: 760px) {
+    .container {
+        margin-top: 1.5rem;
+        padding: 4rem 5% 1.5rem;
+    }
+
+    .intro h2 {
+        max-width: 520px;
+        font-size: clamp(2.25rem, 12vw, 3.5rem);
+    }
+
+    .panelHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .emailLink {
+        min-height: 118px;
+    }
+
+    .bottomBar {
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .bottomBar {
+        align-items: flex-start;
+        gap: 1rem;
+    }
 }

@@ -1,26 +1,34 @@
+/* eslint-disable react/prop-types */
 import './ProjectCard.module.css'
-import { getImageUrl } from '../../utils';
+import { getImageUrl } from '../../utils'
 import styles from './ProjectCard.module.css'
-const ProjectCard = ({project,id}) =>{
-     return (
-     <div className={styles.container}>
 
-                                                        <img src={getImageUrl(project.imageSrc)} alt={project.title} className={styles.image} height={200} width={298}/>
-                                                        <h3 className={styles.title}>{project.title}</h3>
-                                                        <p className={styles.description}>{project.description}</p>
-                                                        <ul className={styles.skills}>
-                                                              {
-                                                                  project.skills.map((skill)=>{
-                                                                     return   <li key={id} className={styles.skill}> {skill}</li>
-                                                                  })
-                                                              }
-                                                        </ul>
-
-                                                        <div className={styles.links}>
-                                                            <a href={project.demo} className={styles.link}>Link 1</a>
-                                                            <a href={project.source } className={styles.link}>Link 2</a>
-                                                        </div>
-                                                     </div>)
-
+const ProjectCard = ({ project }) => {
+  return (
+    <article className={styles.container}>
+      <div className={styles.imageWrap}>
+        <img src={getImageUrl(project.imageSrc)} alt={`${project.title} preview`} className={styles.image} />
+        <span className={styles.index}>{project.index}</span>
+        {project.status && <span className={styles.status}>{project.status}</span>}
+      </div>
+      <div className={styles.body}>
+        {project.category && <p className={styles.category}>{project.category}</p>}
+        <h3 className={styles.title}>{project.title}</h3>
+        <p className={styles.description}>{project.description}</p>
+        <ul className={styles.skills} aria-label="Technologies used">
+          {project.skills.map((skill) => (
+            <li key={skill} className={styles.skill}>{skill}</li>
+          ))}
+        </ul>
+        {(project.demo || project.source) && (
+          <div className={styles.links}>
+            {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className={styles.primaryLink}>View project</a>}
+            {project.source && <a href={project.source} target="_blank" rel="noreferrer" className={styles.sourceLink}>Source code <span>↗</span></a>}
+          </div>
+        )}
+      </div>
+    </article>
+  )
 }
-export default ProjectCard;
+
+export default ProjectCard

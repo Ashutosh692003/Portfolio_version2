@@ -1,23 +1,21 @@
-import  styles from './Project.module.css'
-import projects from '../../data/projects.json';
-import { getImageUrl } from '../../utils';
-import ProjectCard from './ProjectCard';
+import styles from './Project.module.css'
+import projects from '../../data/projects.json'
+import ProjectCard from './ProjectCard'
 
-const Project = () =>{
-
-     return (
-            <section className={styles.container}  id='project'>
-      <h2 className={styles.title}>Projects</h2>
-                                    <div className={styles.projects}>
-
-                                        {
-                                                projects.map((project,id)=>{
-                                                 return     <ProjectCard project={project} id={id}></ProjectCard> 
-                                                })           
-                                        }
-                                    </div>
-            </section>
-     )
-
+const Project = () => {
+  return (
+    <section className={styles.container} id="project">
+      <div className={styles.heading}>
+        <p className={styles.kicker}>Featured production work</p>
+        <h2 className={styles.title}>Built for real users. Running in production.</h2>
+      </div>
+      <div className={styles.projects}>
+        {projects.map((project) => (
+          <ProjectCard project={project} key={project.title} />
+        ))}
+      </div>
+    </section>
+  )
 }
-export default Project;
+
+export default Project
